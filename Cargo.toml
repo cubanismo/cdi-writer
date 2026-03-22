@@ -1,0 +1,13 @@
+[package]
+name = "cdi-writer"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "cdi-writer"
+path = "src/main.rs"
+
+[dependencies]
+lexopt = "0.3"
+thiserror = "1"
+byteorder = "1"
