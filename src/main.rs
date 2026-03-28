@@ -1,4 +1,4 @@
-/// cdi-writer: Assemble a .cdi image from raw binary or WAV audio tracks.
+/// cdi-maker: Assemble a .cdi image from raw binary or WAV audio tracks.
 
 mod audio;
 mod cdi;
@@ -19,7 +19,7 @@ struct Args {
 
 fn print_usage() {
     eprintln!(concat!(
-        "Usage: cdi-writer -o <output.cdi> [TRACK...] [--session TRACK...] ...\n",
+        "Usage: cdi-maker -o <output.cdi> [TRACK...] [--session TRACK...] ...\n",
         "\n",
         "Options:\n",
         "  -o, --output <file>   Output .cdi file path (required)\n",
@@ -35,10 +35,10 @@ fn print_usage() {
         "\n",
         "Examples:\n",
         "  # Single session\n",
-        "  cdi-writer -o disc.cdi track1.wav track2.raw\n",
+        "  cdi-maker -o disc.cdi track1.wav track2.raw\n",
         "\n",
         "  # Two sessions, space-separated track lists per --session\n",
-        "  cdi-writer -o disc.cdi --session track1.wav track2.wav --session track3.wav"
+        "  cdi-maker -o disc.cdi --session track1.wav track2.wav --session track3.wav"
     ));
 }
 
@@ -64,7 +64,7 @@ fn parse_args() -> Result<Args, String> {
                 std::process::exit(0);
             }
             Short('V') | Long("version") => {
-                println!("cdi-writer {}", env!("CARGO_PKG_VERSION"));
+                println!("cdi-maker {}", env!("CARGO_PKG_VERSION"));
                 std::process::exit(0);
             }
             Long("session") => {

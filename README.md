@@ -1,4 +1,4 @@
-﻿CDI Writer  
+﻿CDI Maker  
 =========
   
 A utility to create DiscJuggler CDI disc image files from raw binary or .wav audio files. This is useful when building Atari Jaguar CD projects and testing them on the  [RetroHQ Jaguar GameDrive](https://www.retrohq.co.uk/products/atari-jaguar-gd-flash-cartridge) or in [Rich Whitehouse's BigPEmu](https://www.richwhitehouse.com/jaguar/) before burning them to an actual disc for testing on real Jaguar CD hardware. This in turn cuts down a lot on the number of discs you need to toss in the bin when  
@@ -10,15 +10,15 @@ To create a .cdi image from a list of raw binary or WAV files, just specify the 
 
 1. Create a single-session disc from a set of WAV files:
    ```bash
-   $ cdi-writer -o mydisc.cdi track1.wav track2.wav track3.wav
+   $ cdi-maker -o mydisc.cdi track1.wav track2.wav track3.wav
    ```
  2. Create a single-session disc with raw binary and wav files
     ```bash
-    $ cdi-writer -o mydisc.cdi track1.raw track2.wav track3.bin
+    $ cdi-maker -o mydisc.cdi track1.raw track2.wav track3.bin
     ```
  3. Create a multi-session disc with raw binary and wav files
      ```bash
-     $ cdi-writer -o mydisc.cdi warning.wav --session cpkdemo.raw track1.t01 track2.t02 trk_03b.raw
+     $ cdi-maker -o mydisc.cdi warning.wav --session cpkdemo.raw track1.t01 track2.t02 trk_03b.raw
      ```
 
 Note the 3rd example is what you would use to generate a well-formed Jaguar Cinepak disc after creating the appropriate track files for it. This should play on BigPEmu with the BIOS images unset (this bypasses encryption).
